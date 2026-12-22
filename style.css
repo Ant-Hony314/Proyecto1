@@ -3,10 +3,17 @@ body{
     text-align: center;
 }
 
+p, a, h1, h2, li{
+  font-family: "Rubik", sans-serif;
+}
 
 ul{
     display: inline-block;
     padding-left: 0%;
+}
+
+li{
+  margin: 10pt 0;
 }
 
 figure {
@@ -21,6 +28,7 @@ figure img {
 }
 
 figcaption {
+  font-family: "Rubik", sans-serif;
   margin-top: 8px;
   font-size: 0.9rem;
   color: black;

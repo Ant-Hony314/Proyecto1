@@ -4,6 +4,10 @@ body{
     text-align: justify;
 }
 
+p, a, h1, h2, li{
+  font-family: "Rubik", sans-serif;
+}
+
 figure {
   max-width: 300px;
   margin: 0 auto;
@@ -16,8 +20,13 @@ figure img {
 }
 
 figcaption {
+  font-family: "Rubik", sans-serif;
   margin-top: 8px;
   font-size: 0.9rem;
   color: black;
   text-align: center;
+}
+
+li {
+  margin: 10pt 0;
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,11 +14,108 @@
         };
     </script>
     <script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
 
 </head>
 <body>
     <h1>La derivada compleja</h1>
 
+    <a href="VC.html">Página anterior</a>
+
+    <p>
+        A diferencia de los límites complejos, la derivada tiene propiedades y comportamientos bastante
+        extraños a veces. Enunciare los más importantes o relevantes.
+    </p>
+
+    <p>
+        La derivada compleja se define como la existencia del siguiente límite de una función $f(z)$ en un punto $z_0$:
+        $$f'(z_0)=\lim_{z\to z_0} \frac{f(z)-f(z_0)}{z-z_0} $$
+        o, alternativamente, como
+        $$f'(z_0)=\lim_{\Delta z\to 0} \frac{f(z_0+\Delta z)-f(z_0)}{\Delta z} $$
+        donde obviamente $\Delta z=z-z_0$.
+    </p>
+
+    <p>
+        Vamos a establecer ya desde ahora que se cumplen varias reglas de derivación que ya se conocen, que son las siguientes:
+
+        <ul>
+            <li>$\dfrac{d}{dz} C=0 $</li>
+            <li>$\dfrac{d}{dz} z=1 $</li>
+            <li>$\dfrac{d}{dz} Cf(z)=Cf'(z) $</li>
+            <li>$\dfrac{d}{dz} z^n=nz^{n-1} $</li>
+            <li>$\dfrac{d}{dz} [f(z)+g(z)]=f'(z)+g'(z) $</li>
+            <li>$\dfrac{d}{dz} [f(z)g(z)]=f(z)g'(z)+f'(z)g(z) $</li>
+            <li>$\dfrac{d}{dz} \left[ \dfrac{f(z)}{g(z)} \right]=\dfrac{g(z)f'(z)-f(z)g'(z)}{[g(z)]^2}\ $ (si $g(z)\neq0$)</li>
+            <li>$\dfrac{d}{dz} g(f(z))=g'(f(z))f'(z)  $</li>
+        </ul>
+    </p>
+
+    <p>
+        El hecho de que una función compleja sea continua en un punto no implica que sea derivable en aquel punto, de hecho,
+        una función puede tener componentes con derivadas parciales de cualquier orden y aún así no ser derivable en algun punto.
+        Ejemplo de esto es la función $f(z)=|z|^2$, que solo es derivable en el origen. Lo contrario sí que es cierto, es decir,
+        si una función en derivable en un punto, es continua en ese punto.
+    </p>
     
+    <table class="teo">
+        <tr>
+            <td style="width:40%;">$f$ es derivable en $z_0$</td>
+            <td class="c" style="width:20%">$\Huge \Rightarrow$ <br> $\Huge \nLeftarrow$ </td>
+            <td style="width:40%;">$f$ es continua en $z_0$</td>
+        </tr>
+    </table>
+
+    <p>
+        Es por este tipo de detalles que nos interesa saber cuando una función tiene derivada en un punto o no. Para este 
+        fin, se introducen las ecuaciones de <i>Cauchy-Riemann</i>, las cuales nos dan una condición para que exista la 
+        susodicha derivada.
+    </p>
+
+    <h2>Ecuaciones de Cauchy-Riemann</h2>
+
+    <p>
+        Sea $f(z)=u(x,y)+iv(x,y)$ y suponte que existe $f'(z_0)$, entonces, se debe de cumplir que las primeras derivadas parciales de sus funciones componente existen
+        en ese punto y cumplen las ecuaciones de <i>Cauchy-Riemann</i>, es decir
+        $$
+        \begin{aligned}
+        \frac{\partial u}{\partial x}=\frac{\partial v}{\partial y} & \qquad \frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}
+        \end{aligned}
+        $$
+        que vamos a escribir como
+        $$
+        \begin{aligned}
+        u_x=v_y & \qquad u_y=-v_x
+        \end{aligned}
+        $$
+        y mas aparte, se puede escribir la derivada como $$ f'(z_0)=u_x+iv_x $$
+        También gracias a la regla de la cadena estas ecuaciones en forma polar se pueden escribir como
+        $$
+        \begin{aligned}
+        u_r=\frac{1}{r}v_{\theta} & \qquad \frac{1}{r}u_{\theta}=-v_r
+        \end{aligned}
+        $$
+        donde la forma de la derivada será $$f'(z_0)=e^{-i\theta}(u_r+iv_r) $$
+
+
+        Si te fijas bien, esto solo nos da una condición para que exista, pero no asegura que exista. Osea, si es que llegara a existir la derivada en
+        tal punto, debe de cumplir lo anterior; vete tu a saber si existe para empezar. Por suerte, junto con otras condiciones impuestas, ahora sí
+        podemos asegurar la existencia de la derivada.
+    </p>
+
+    <h2>Existencia de la derivada</h2>
+
+    <p>
+        Sea $f(z)= u(x,y)+iv(x,y)$ definida en un $\varepsilon$ entorno alrededor de $z_0$, tal que las primeras derivadas parciales de $u$ y $v$ con
+        respecto de $x$ y $y$ existen en todo el entorno y además son continuas en $z_0$, si esas derivadas parciales cumplen las ecuaciones 
+        de <i>Cauchy-Riemann</i> en $z_0$, entonces $f'(z_0)$ existe.
+    </p>
+
+    <h2>Funciones Analiticas</h2>
+
+
+
+
 </body>
 </html>

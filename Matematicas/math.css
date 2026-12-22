@@ -4,6 +4,10 @@ body{
     text-align: justify;
 }
 
+p, a, h1, h2, li{
+  font-family: "Rubik", sans-serif;
+}
+
 figure {
   max-width: 300px;
   margin: 0 auto;
@@ -16,8 +20,42 @@ figure img {
 }
 
 figcaption {
+  font-family: "Rubik", sans-serif;
   margin-top: 8px;
   font-size: 0.9rem;
   color: black;
   text-align: center;
+}
+
+li {
+  margin: 10pt 0;
+}
+
+table, th, td {
+  font-family: "Rubik", sans-serif;
+  border: 1px solid black;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+/*Lo siguiente es el formato para las tablitas de si o si y solo si usadas en uno que otro teorema puntual. Preferiblemente no tocar jaja */
+
+table.teo{
+  margin-left: auto;
+  margin-right: auto;
+  width: 30%;
+  border: none;
+}
+
+table.teo tr{
+  height: 100px;
+}
+
+table.teo th, table.teo td{
+  border: none;
+}
+
+table.teo .c{
+  border-left: 1px solid black;
+  border-right: 1px solid black;
 }
