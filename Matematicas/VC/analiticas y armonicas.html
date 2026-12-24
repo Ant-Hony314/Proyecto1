@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis?</title>
+    <link rel="stylesheet" href="../math.css">
+    <script defer src="../../latex.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1>Funciones analíticas y armónicas</h1>
+    
+    <a href="VC.html">Página anterior</a>
+
+    <p>
+        Las funciones analíticas (también llamadas holomorfas o regulares) son aquellas que, en un conjunto abierto, tienen derivada en cada punto de ese conjunto, en cuyo caso se dice que
+        son analíticas en el conjunto abierto. De aqui sale que $f$ es analítica en $z_0$ si lo es un un entorno de $z_0$. Asi pues, definimos además
+        las <b>funciones enteras</b> como aquellas que son analíticas en todo el plano complejo.
+    </p>
+
+    <p>
+        Para saber si una función es analítica o no, se deben cumplir las mismas condiciones que en la sección de <i>existencia de la derivada</i>, además de que
+        las formulas que vimos anteriormente para las derivadas de sumas, productos, cocientes y composiciones de funciones también aplican para funciones analíticas,
+        es decir, si la suma, producto, cociente o composición de dos funciones es analítica en un conjunto $A$, entonces las dos funciones individuales son analíticas
+        en $A$ y viceversa (esto se demuestra fácilmente por contradicción).
+    </p>
+
+    <table class="teo" style="width: 50%;">
+        <tr>
+            <td style="width:40%;">$f(z)$ y $g(z)$ son analíticas en $A$</td>
+            <td class="c" style="width:10%">$\Huge \Leftrightarrow$ </td>
+            <td style="width:25%;">$f(z)+g(z)$ <br> $f(z)g(z)$ <br> $f(z)/g(z)$ <br> $g(f(z))$</td>
+            <td style="width: 25%;"> son analíticas en $A$ (si $g(z)\neq0$ en $A$ en la tercera ecuación)</td>
+        </tr>
+    </table>
+
+    <p>
+        Pero si se ocupa demostrar que una función no es analítica en un conjunto, se puede ver si la función es continua en el conjunto o cumple las ecuaciones
+        de <i>Cauchy-Riemann</i>, pues estas son necesarias para la analiticidad de la función, más no suficientes.
+    </p>
+
+
+    <h2>Funciones armónicas</h2>
+
+    <p>
+        Se dice que una función es armónica si es una solución de la <i>ecuación de Laplace</i>, osea que su laplaciano es igual a 0, osea que
+        para una funcion de dos varibles $f(x,y)$
+        $$\bigtriangledown^2 f=\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}=0$$
+    </p>
+
+    <p>
+        Ahora, si dos funciones $u$ y $v$ son armónicas en un dominio $A$ y además satisfacen las ecuaciones de Cauchy-Riemann, entonces se dice que $\boldsymbol{v}$ <b>es
+        armónica conjugada de $\boldsymbol{u}$</b>.
+    </p>
+
+    <p>
+        Con estos dos conceptos, se afirma lo siguiente:
+    </p>
+
+    <p>
+        <b>Si una funcion $\boldsymbol{f(z)}$ es análitica en $\boldsymbol{A}$, entonces sus funciones componentes $\boldsymbol{u}$ y $\boldsymbol{v}$
+        son armónicas en $\boldsymbol{A}$</b>. Esto se puede demostrar derivando parcialmente por $x$ las expresiones de Cauchy-Riemann e igualando las
+        cruzadas, aúnque para usar esto ultimo se asume que $u$ y $v$ son de clase $C^2$ lo cual no se ha demostrado, pero es consecuencia de que la
+        función sea analítica en un punto y por ende tiene derivada de cualquier orden en ese punto, otro teórema que se verá en la sección de integrales.
+        De este teorema se deduce que si una función es analítica, entonces $v$ es armónica conjungada de $u$, sin embargo, lo inverso también es cierto,
+        por lo tanto
+    </p>
+
+    <p>
+        <b>Una función $\boldsymbol{f(z)=u(x,y)+iv(x,y)}$ es analítica si y solo si $\boldsymbol{v}$ es armónica conjugada de $\boldsymbol{u}$.</b>
+    </p>
+</body>
+</html>
