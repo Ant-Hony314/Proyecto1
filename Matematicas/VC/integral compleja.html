@@ -16,13 +16,82 @@
     <h1>Sobre la integral</h1>
 
     <a href="VC.html">Página anterior</a>
-
-    <figure>
-        <img src="../../Images/trabajo en progreso.png"
-            alt="Tonto garabato"
-            title="Tonto garabato">
-        <figcaption>Página sin terminar aún, vuelve más tarde! (con suerte)</figcaption>>
-    </figure>
     
+    <p>
+        Empezaremos con funciones fáciles. Suponte que tienes una función compleja de variable real, es decir, sea $w(t)$, con $t$
+        definido en un intervalo $[a,b]$, entonces $$w(t)=u(t)+iv(t). $$ En este caso, definiremos la integral de esta función simplemente
+        como $$\int_{a}^{b} w(t) dt=\int_{a}^{b} u(t) dt + i \int_{a}^{b} v(t) dt $$ notando que
+        $$\begin{aligned}
+        \text{Re} \int_{a}^{b} w(t) dt= \int_{a}^{b} \text{Re}[w(t)] dt, & \qquad \text{Im} \int_{a}^{b} w(t) dt= \int_{a}^{b} \text{Im}[w(t)] dt.
+        \end{aligned}$$
+        Por definición, no es dificil ver que para estas funciones
+        se cumple el teórema fundamental del cálculo, es decir, si $W(t)$ es tal que $W'(t)=w(t)$, entonces $$\int_{a}^{b} w(t) dt = W(b)-W(a) $$
+        Asumiendo que el resultado de la integral de una función es no nulo $r_0e^{i\theta_0}$, puede demostrarse que
+        $$\left| \int_{a}^{b} w(t)dt \right|\leq \int_{a}^{b} |w(t)| dt $$
+    </p>
+
+    <h2>Integral de contorno</h2>
+
+    <p>
+        Un <i>contorno</i> $C$ es basicamente una curva en el plano complejo, más en especifico, es un arco con propiedades particulares.
+        Un arco es un conjunto de puntos que se pueden describir por la ecuación $z(t)=x(t)+iy(t)$, con $t:[a,b]$
+        Hay varios tipos de arco:
+        <ul>
+            <li><i>Arco simple o arco de Jordan:</i> un arco que no se corta a si mismo, lo cual es decir que es inyectivo.</li>
+            <li><i>Curva cerrada simple o curva de Jordan:</i> es un arco simple con la diferencia de que $z(a)=a(b)$.</li>
+            <li>
+                <i>Arco diferenciable:</i> ocurre cuando las componentes de $z(t)$ son derivables y continuas en todo el intervalo, en cuyo caso,
+                de manera analoga a lo visto alguna vez en <i>Cálculo IV</i>, se tiene que su longitud está definida por
+                $$L=\int_{a}^{b} |z'(t)| dt. $$ Como es de esperar, este valor no depende de la parametrización del arco.
+            </li>
+            <li>
+                <i>Arco suave:</i> es un arco diferenciable tal que $z'(t)\neq0$ para todo $t$ en el intervalo abierto $(a,b)$. Así,
+                $z'(t)$ es continua en el cerrado y no nula en el abierto.
+            </li>
+            <li>
+                <i>Contorno o arco suave a trozos:</i> es un arco que consiste en un número finito de arcos suaves unidos entre si por sus extremos.
+                De esta forma $z(t)$ es continua y $z'(t)$ es continua a trozos.
+            </li>
+            <li><i>Contorno cerrado simple:</i> Es un contorno en donde coinciden solo su valor inicial y final de $z(t)$.</li>
+        </ul>
+    </p>
+
+    <P>
+        Las <b>integrales de contorno</b> son, ahora sí, las integrales de funciones complejas de variable comfleja, es decir, funciones $f(z)$,
+        y estas se hacen a lo largo de un contorno $C$ que va de $z_1$ a $z_2$ y se escriben como
+        $$\begin{aligned}
+        \int_{C} f(z) dz & \qquad \text{o} & \int_{z_1}^{z_2} f(z)dz
+        \end{aligned}$$
+        Sea $z(t)$ una representación del contorno $C$ y $f$ continua a trozos en $z(t)$, se define la integral de contorno, o integral de línea,
+        de $f$ a lo largo de $C$ como $$\int_C f(z)dz=\int_{a}^{b} f[z(t)]z'(t) dt $$
+    </P>
+
+    <p>
+        El valor de esta integral depende de la dirección de la parametrización del contorno $C$, es decir, sea $-C$ el mismo conjunto de
+        puntos que $C$ pero recorridos en dirección contraria, entonces se tiene que $$\int_{-C} f(z)dz = -\int_C f(z)dz. $$
+    </p>
+
+    <p>
+        Si el contorno $C$ consta de dos contornos $C_1$ y $C_2$ conectados por sus extremos, se tiene que $$\int_C f(z)dz=\int_{C_1} f(z)dz+\int_{C2} f(z)dz $$
+    </p>
+
+    <p>
+        A continuación, se mencionan unas cuantas propiedades de estas integrales:
+        <ul>
+            <li>Sea $z_0$ una constante, $$\int_C z_0f(z)dz=z_0\int_C f(z)dz $$</li>
+            <li>La integral de contorno abre sumas, es decir $$\int_C [f(z)+g(z)]dz=\int_C f(z)dz+\int_C g(z)dz $$</li>
+            <li>
+                De una propiedad de las integrales de variable real vista anteriormente, se deduce que
+                $$\left| \int_C f(z)dz \right|\leq\int_{a}^{b} |f[z(t)]z'(t)| dt. $$
+                Nota que, dado que $|f[z(t)]|$ es una función real que además es continua en el conjunto cerrado y acotado $[a,b]$,
+                entonces está función alcanza su máximo en el intervalo, así que $f$ alcanza su máximo sobre $C$ cuando está es continua en él y
+                por lo tanto existe $M>0$ tal que $|f(z)|\leq M$. Recordando a su vez la definición dada anteriormente de la longitud de la
+                curva $z(t)$, tenemos finalmente que
+                $$\left| \int_C f(z)dz \right|\leq ML. $$
+            </li>
+        </ul>
+    </p>
+
+   
 </body>
 </html>
