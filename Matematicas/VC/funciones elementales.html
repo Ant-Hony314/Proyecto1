@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exp y log</title>
+    <link rel="stylesheet" href="../math.css">
+    <script defer src="../../latex.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1>Generalización de las funciones elementales parte 1</h1>
+
+    <a href="VC.html">Página anterior</a>
+
+    <p>
+        Las funciones elementales que ya conocemos como el logaritmo, la exponencial, y las trigonometricas se pueden
+        generalizar para poder tomar argumentos complejos. La mayor parte de la dificultad de este tema radica en los dominios
+        y <i>ramas</i> de las funciones, para lo cual se aconseja estar muy atento.
+    </p>
+    
+    <h2>La exponencial</h2>
+
+    <p>
+        La exponencial es una función que se comporta muy bonito en los reales, pues está bien definida en todos los reales,
+        y además es derivable en todo su dominio y su derivada es ella misma. Sabiendo esto, más nos vale que su generalización
+        a los complejos cumpla lo mismo, es decir, que sea entera y su derivada sea ella misma. Definimos entonces
+        la exponencial compleja como
+        $$e^z=e^x(\cos y + i\sin y) $$
+        Se puede verificar que, bajo esta definición, $e^z$ es entera y su derivada es ella misma. Esta función cumple las
+        siguientes propiedades:
+        
+    </p>
+
+    <ul>
+            <li>$e^z=e^x e^{iy} $.</li>
+            <li>$e^{z_1} e^{z_2}=e^{z_1+z_2} $.</li>
+            <li>Tiene un periodo imaginario de $2\pi i$, es decir: $e^{z+2\pi i}=e^z$. </li>
+            <li>$\dfrac{e^{z_1}}{e^{z_2}}=e^{z_1-z_2} $.</li>
+            <li>$(e^z)^k=e^{zk} $, con $k\in\mathbb{Z} $.</li>
+    </ul>
+
+    <p>
+        Nota que, si igualamos la función exponencial a algun número $w$ no nulo, que escribiremos de la forma $\rho e^{i\phi}$ con $\phi\in(-\pi,\pi] $, podemos llegar a la
+        siguiente expresión:
+        $$e^z=e^xe^{iy}=\rho e^{i\phi}, $$
+        lo que quiere decir que $e^x=\rho$ y $y=\phi+2k\pi$ y por lo tanto, la ecuación $e^z=w$ tiene un número infinito de soluciones, cuya forma es
+        $$\begin{aligned}
+        z=\ln{\rho}+i(\phi+2k\pi) & \qquad \text{con } k\in\mathbb{Z}.
+        \end{aligned}$$
+        Así pues, $f(z)=e^z$ recorre todo el plano excepto el origen. En base a este desarrollo, se deduce la forma de la función logaritmo.
+    </p>
+
+    <h2>Las ramas de una función</h2>
+
+    <p>
+        Antes de hablar de la función logaritmo, conviene definir de una vez que es una <i>rama</i>. Una <i>rama</i> o <i>determinación</i>
+        de una función multivaluada $f$, osea, una función que para un punto en su dominio, lo manda a varios puntos en su contradominio
+        (lo cual en teoría, hace que la función no sea función), es cualquier función $F$ definida en un dominio de forma tal que sea analítica
+        en ese dominio y para cada punto $z$ de ese dominio, $F(z)$ corresponde a algún valor de $f(z)$.
+    </p>
+
+    <p>
+        Osea que, la rama de una función multivaluada, es basicamente restringir el dominio de la función original para convertirla en una
+        función univaluada y analitica.
+    </p>
+
+    <p>
+        Un <i>corte (de ramificación)</i> es un segmento de recta o curva con el cual se escoje la rama que se utilizará. A los puntos
+        que constituyen el corte se les llama <i>puntos singulares</i>, y si un punto es singular para todas las ramas, entonces se le llama
+        <i>punto de ramificación</i>.
+    </p>
+
+    <h2>El logaritmo</h2>
+
+    <p>
+        La función logaritmo se define en todo punto $z=re^{i\theta}$ con $\theta\in (-\pi,\pi] $ y distinto de cero como
+        $$\begin{aligned}
+        \log z=\ln r+ i(\theta+2k\pi) & \qquad \text{con } k\in\mathbb{Z}.
+        \end{aligned}$$
+        Esta claramente es una función multivaluada, así que cuando $k=0$, el logaritmo adquiere su <b>valor principal</b> y se escribe
+        empezando con mayuscula:
+        $$\text{Log }z=\ln r+i\theta .$$
+        Toma ahora un número real $a$. Si restringimos al argumento de $z$, osea $\theta$, al el intervalo $(a,a+2\pi)$, entonces la
+        función logaritmo queda bien definida, univaluada y además continua, e incluso es analítica, y por las ecuaciones de Cauchy-Riemann,
+        se tiene que
+        $$\frac{d}{dz} \log z=\frac{1}{z} $$
+        Claramente el argumento del resultado de esta derivada se encuentra definido en el intervalo $(a,a+2\pi)$, así que intuitivamente el
+        resultado de la derivada de $\text{Log }z$ es $1/z$, con su argumento definido en el intervalo $(-\pi,\pi)$.
+    </p>
+
+    <p>
+        Así pues, para cada número real $\alpha$ se puede construir una rama del logaritmo, y la ultima rama mencionada es la <i>rama principal</i>
+        del logaritmo. El logaritmo cumple las siguientes propiedades:
+    </p>
+    
+    <ul>
+        <li>$\exp(\log z)=e^{\log z}=z$. Lo mismo no es cierto al revés, es decir, $\log (e^z)\neq z $, si no que en su lugar
+            $$\begin{aligned}
+            \log (e^z)=z+2k\pi i & \qquad \text{con $k$ en los ya sabes.}
+            \end{aligned}$$
+        </li>
+        <li>$\log (z_1z_2)=\log z_1+\log z_2 $. Lo mismo no ocurre en general si se sustituye $\log $ con $\text{Log} $.</li>
+        <li>$\log \left( \dfrac{z_1}{z_2} \right)=\log z_1 - \log z_2 $. Igual que el anterior, no es cierto en general usando la rama principal.</li>
+        <li>$z^k=e^{k\log z}=\exp (k\log z)$</li>
+        <li>
+            $z^{1/n} = \sqrt[n]{r} e^{i \left(\frac{\theta+2k\pi}{n} \right)} = \sqrt[n]{r} \exp \left[ i \left( \dfrac{\theta}{n}+\dfrac{2k\pi}{n} \right) \right] $,
+            con $n\in\mathbb{N}$, $k\in\mathbb{Z}$ y $\theta$ el valor principal de $\arg z$.
+        </li>
+    </ul>
+
+    <h2>Exponente complejo</h2>
+
+    <p>
+        Se deduce de lo que ya hemos visto de la exponencial y el logaritmo.
+    </p>
+
+    <p>
+        Sea $z\neq0$ y $c$ un número complejo, se define $z^c$ como:
+        $$z^n=e^{c\log z}=\exp (c\log z). $$
+        Se enuncian algunas propiedades de esta función:
+    </p>
+
+    <ul>
+        <li>$z^{-c}=\dfrac{1}{z^c}. $</li>
+        <li>Si se escoje una rama particular del logaritmo, entonces $z^c$ se vuelve univaluada y analítica en tal dominio, y su
+            deriva, por regla de la cadena, es $$\frac{d}{dz}z^c=cz^{c-1}. $$
+        </li>
+        <li>El valor principal de $z^c$ ocurre cuando en la definición se cambia $\log$ por $\text{Log} $. La ecuación resultante
+            también se usa para definir la rama principal de $z^c$.
+        </li>
+        <li>
+            Si se especifica un valor de $\log c$ en la función $c^z=e^{z\log c}=\exp (z \log c)$, está se vuelve una función entera,
+            y su derivada es $$\frac{d}{dz} c^z=c^z \log c. $$
+        </li>
+    </ul>
+
+</body>
+</html>
